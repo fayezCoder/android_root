@@ -105,7 +105,7 @@ Nothing Phone (2a) uses an `init_boot` partition because it's a MediaTek device 
 3. Open Magisk, tap **Install > Select and Patch a File**.
 4. Choose `init_boot.img`.
 5. It will save `magisk_patched_vx_xxx.img` in your **Downloads** folder.
-6. Transfer this patched file back to your PC (to the `platform-tools` folder).
+6. The patched file is stored in your project at: [firmware/magisk_patched-30700_tEdih.img](file:///home/fayez/Projects/android_root/firmware/magisk_patched-30700_tEdih.img).
 
 ### Step 4.3: Flash Patched Image
 Reboot to bootloader again:
@@ -115,7 +115,7 @@ adb reboot bootloader
 
 Flash to **both slots** to ensure stability:
 ```bash
-fastboot flash init_boot magisk_patched_xxxx.img
+fastboot flash init_boot firmware/magisk_patched-30700_tEdih.img
 fastboot reboot
 ```
 
@@ -128,7 +128,7 @@ If the device doesn't boot:
 1. Hold **Power + Volume Up** to force a reboot into Fastboot mode.
 2. Flash the original, un-patched `init_boot.img`:
    ```bash
-   fastboot flash init_boot init_boot.img
+   fastboot flash init_boot firmware/init_boot.img
    fastboot reboot
    ```
 
